@@ -687,8 +687,8 @@ export const UI_COPY = {
       en: 'Trusted by Discerning Travelers & Cultural Collectors Worldwide',
     },
     basedOnText: {
-      id: 'Berdasarkan 148+ ulasan terverifikasi pengunjung toko fisik di Google Maps',
-      en: 'Based on 148+ verified in-store visitor reviews on Google Maps',
+      id: 'Berdasarkan 180+ ulasan terverifikasi pengunjung toko fisik di Google Maps',
+      en: 'Based on 180+ verified in-store visitor reviews on Google Maps',
     },
     viewAllMapsBtn: {
       id: 'Lihat Semua Ulasan di Google Maps',

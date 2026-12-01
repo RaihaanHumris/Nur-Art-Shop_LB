@@ -1,41 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
     <loc>https://nurart.mhum.site/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://nurart.mhum.site/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://nurart.mhum.site/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nurart.mhum.site/" />
     <image:image>
-      <image:loc>https://nurart.mhum.site/images/hero.webp</image:loc>
-      <image:title>Toko oleh oleh dan souvenir labuan bajo | NUR ART SHOP</image:title>
+      <image:loc>https://nurart.mhum.site/images/hero_v2.webp</image:loc>
+      <image:title>Toko Oleh-Oleh dan Souvenir Labuan Bajo | NUR ART SHOP</image:title>
       <image:caption>Galeri fisik tenun Songke Manggarai asli, ukiran kayu Komodo, mutiara laut Flores, dan kerajinan tangan NTT di Jl. Soekarno Hatta, Kampung Tengah, Labuan Bajo.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://nurart.mhum.site/images/tenun.webp</image:loc>
-      <image:title>Tenun Songke Manggarai Pewarna Alam - Nur Art Shop Labuan Bajo</image:title>
-      <image:caption>Kain tenun tangan asli Manggarai dengan pewarna alami kapas pintal tangan di Nur Art Shop Labuan Bajo.</image:caption>
+      <image:loc>https://nurart.mhum.site/images/tenun_v2.webp</image:loc>
+      <image:title>Tenun Songke Manggarai Motif Ntala dan Wela - Nur Art Shop Labuan Bajo</image:title>
+      <image:caption>Kain tenun tangan asli Manggarai dengan sulaman motif tradisional di Nur Art Shop Labuan Bajo.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://nurart.mhum.site/images/komodo.webp</image:loc>
-      <image:title>Patung Ukiran Komodo Kayu Jati Tua - Nur Art Shop Labuan Bajo</image:title>
-      <image:caption>Ukiran tangan patung Komodo kayu jati tua asli pengrajin Pulau Komodo dan Manggarai Barat.</image:caption>
+      <image:loc>https://nurart.mhum.site/images/komodo_v2.webp</image:loc>
+      <image:title>Patung Ukiran Komodo Kayu Pahat Tangan - Nur Art Shop Labuan Bajo</image:title>
+      <image:caption>Ukiran tangan patung Komodo kayu solid asli pengrajin Pulau Komodo dan Manggarai Barat.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://nurart.mhum.site/images/pearls.webp</image:loc>
-      <image:title>Mutiara Laut Selatan Emas dan Putih Flores - Nur Art Shop Labuan Bajo</image:title>
-      <image:caption>Perhiasan mutiara air laut selatan asli perairan Flores dan Komodo bersertifikat di Nur Art Shop Labuan Bajo.</image:caption>
+      <image:loc>https://nurart.mhum.site/images/pearls_v2.webp</image:loc>
+      <image:title>Gelang dan Perhiasan Mutiara Laut Flores - Nur Art Shop Labuan Bajo</image:title>
+      <image:caption>Perhiasan mutiara asli perairan Flores dan Komodo dengan kotak display di Nur Art Shop Labuan Bajo.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://nurart.mhum.site/images/rattan.webp</image:loc>
       <image:title>Kerajinan Anyaman Rotan dan Lontar Manggarai - Nur Art Shop Labuan Bajo</image:title>
       <image:caption>Wadah anyaman rotan hutan dan daun lontar hasil karya pengrajin perempuan Manggarai Barat.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nurart.mhum.site/images/selendang_v2.webp</image:loc>
+      <image:title>Selendang dan Syal Tenun Songke Manggarai - Nur Art Shop Labuan Bajo</image:title>
+      <image:caption>Pilihan selendang dan syal tenun tangan asli Manggarai sebagai oleh-oleh khas Labuan Bajo.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nurart.mhum.site/images/weaver.webp</image:loc>
+      <image:title>Penenun Tradisional Manggarai Flores - Nur Art Shop Labuan Bajo</image:title>
+      <image:caption>Proses penenunan kain Songke Manggarai oleh ibu-ibu pengrajin desa mitra Nur Art Shop.</image:caption>
     </image:image>
   </url>
 </urlset>

@@ -430,7 +430,7 @@ export default function App() {
                 </p>
               </div>
               <div className="border-x border-[#F5F0E6]/15 px-1">
-                <p className="font-serif text-base font-medium leading-tight">4.9 ★</p>
+                <p className="font-serif text-base font-medium leading-tight">{STORE_INFO.rating} ★</p>
                 <p className="text-[10px] text-[#EAE3D5]/85 uppercase tracking-wider mt-0.5">
                   Google Maps
                 </p>
@@ -1428,7 +1428,7 @@ export default function App() {
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-[#8F3F22]" />
                   ))}
-                  <span className="text-xs font-bold text-[#2B2520] ml-1">4.9 / 5.0</span>
+                  <span className="text-xs font-bold text-[#2B2520] ml-1">{STORE_INFO.rating} / 5.0</span>
                 </div>
                 <h2 className="font-serif text-2xl font-medium text-[#2B2520]">
                   {lang === 'id' ? 'Jejak Pengunjung' : 'Traveler Memories'}
