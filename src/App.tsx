@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   MapPin,
   Navigation,
@@ -9,7 +9,6 @@ import {
   CreditCard,
   ShieldCheck,
   Car,
-  Star,
   ArrowUpRight,
   ArrowRight,
   ChevronLeft,
@@ -33,11 +32,11 @@ import {
   Language,
   STORE_INFO,
   UI_COPY,
-  VISITOR_REVIEWS,
   HOTLINK_IMAGES,
 } from './data/lookbookData';
 import { ResilientImage } from './components/ResilientImage';
 import { ArtworkModal } from './components/ArtworkModal';
+import { GoogleReviewsSection } from './components/GoogleReviewsSection';
 
 const HERO_IMAGE = HOTLINK_IMAGES.hero;
 const HERO_MOBILE_IMAGE = HOTLINK_IMAGES.heroMobile;
@@ -49,7 +48,8 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
   const [selectedArtwork, setSelectedArtwork] = useState<CollectionItem | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeReviewIndex, setActiveReviewIndex] = useState(0);
+  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
+  const [liveRating, setLiveRating] = useState<number | null>(null);
 
   // Lazy-mount Google Maps iframe when user scrolls near #panduan-kunjungan
   // so third-party maps scripts never block FCP/LCP during initial page load
@@ -123,13 +123,20 @@ export default function App() {
     { id: 'anyaman', label: UI_COPY.lookbook.categories.anyaman[lang] },
   ];
 
-  const handlePrevReview = () => {
-    setActiveReviewIndex((prev) => (prev === 0 ? VISITOR_REVIEWS.length - 1 : prev - 1));
-  };
+  useEffect(() => {
+    const handleQuotaExceeded = () => setGmpQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+  }, []);
 
-  const handleNextReview = () => {
-    setActiveReviewIndex((prev) => (prev === VISITOR_REVIEWS.length - 1 ? 0 : prev + 1));
-  };
+  const handlePlaceStatsLoaded = useCallback(
+    (stats: { rating: number | null; userRatingCount: number | null; googleMapsUri?: string }) => {
+      if (stats.rating != null) {
+        setLiveRating(stats.rating);
+      }
+    },
+    []
+  );
 
   // Scroll the mobile lookbook carousel left or right by 1 card
   const scrollLookbookCarousel = (direction: 'prev' | 'next' | number) => {
@@ -194,6 +201,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F5F0E6] text-[#2B2520] flex flex-col pb-16 lg:pb-0">
+      {gmpQuotaExceeded && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
       {/* =====================================================================
           HEADER: Warm Sand Navigation Bar matching Reference Image
          ===================================================================== */}
@@ -430,7 +453,9 @@ export default function App() {
                 </p>
               </div>
               <div className="border-x border-[#F5F0E6]/15 px-1">
-                <p className="font-serif text-base font-medium leading-tight">{STORE_INFO.rating} ★</p>
+                <p className="font-serif text-base font-medium leading-tight">
+                  {liveRating != null ? `${liveRating.toFixed(1)} ★` : 'Ulasan Asli'}
+                </p>
                 <p className="text-[10px] text-[#EAE3D5]/85 uppercase tracking-wider mt-0.5">
                   Google Maps
                 </p>
@@ -1414,187 +1439,9 @@ export default function App() {
         </section>
 
         {/* ===================================================================
-            SECTION 5: VISITOR MEMORIES & GOOGLE REVIEWS (F-07)
+            SECTION 5: LIVE GOOGLE MAPS REVIEWS (Places API New)
            =================================================================== */}
-        <section
-          id="ulasan"
-          className="py-10 lg:py-28 bg-[#EAE3D5] border-t border-[#DCD3C4]"
-        >
-          {/* MOBILE SWIPEABLE REVIEWS (< lg) */}
-          <div className="lg:hidden max-w-xl mx-auto px-4">
-            <div className="flex items-end justify-between mb-4">
-              <div>
-                <div className="flex items-center gap-1 text-[#8F3F22] mb-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-[#8F3F22]" />
-                  ))}
-                  <span className="text-xs font-bold text-[#2B2520] ml-1">{STORE_INFO.rating} / 5.0</span>
-                </div>
-                <h2 className="font-serif text-2xl font-medium text-[#2B2520]">
-                  {lang === 'id' ? 'Jejak Pengunjung' : 'Traveler Memories'}
-                </h2>
-              </div>
-              <a
-                href={STORE_INFO.googleReviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block py-2 px-1 text-[10px] font-bold uppercase tracking-wider text-[#1C4B52] underline"
-              >
-                {lang === 'id' ? '180+ Ulasan' : '180+ Reviews'}
-              </a>
-            </div>
-
-            <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-4 px-4">
-              {VISITOR_REVIEWS.map((rev, idx) => (
-                <article
-                  key={rev.id}
-                  className="snap-center shrink-0 w-[280px] bg-[#F5F0E6] border border-[#D8CEBE] p-4 rounded-[2px] flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center gap-1 text-[#8F3F22] mb-2">
-                      {[...Array(rev.rating)].map((_, i) => (
-                        <Star key={i} className="w-3 h-3 fill-[#8F3F22]" />
-                      ))}
-                    </div>
-                    <p className="font-serif italic text-sm text-[#2B2520] leading-relaxed mb-3">
-                      "{rev.quote[lang]}"
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2.5 pt-2.5 border-t border-[#D8CEBE]">
-                    <div
-                      className={`w-7 h-7 rounded-full text-[#F5F0E6] flex items-center justify-center font-serif text-xs font-bold shrink-0 ${
-                        idx % 2 === 0 ? 'bg-[#1C4B52]' : 'bg-[#8F3F22]'
-                      }`}
-                    >
-                      {rev.initials}
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-[#2B2520]">{rev.author}</p>
-                      <p className="text-[10px] text-[#574D44]">{rev.origin}</p>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          {/* DESKTOP REVIEWS GRID (lg+) */}
-          <div className="hidden lg:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#DCD3C4]">
-              <div className="max-w-2xl">
-                <p className="text-xs tracking-[0.15em] uppercase font-semibold text-[#8F3F22]">
-                  {UI_COPY.reviews.overline[lang]}
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#2B2520] leading-[1.2] mt-2 [text-wrap:balance]">
-                  {UI_COPY.reviews.title[lang]}
-                </h2>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-5 bg-[#F5F0E6] border border-[#DCD3C4] rounded-[4px]">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-4xl font-semibold text-[#2B2520] tabular-nums">
-                    {STORE_INFO.rating}
-                  </span>
-                  <span className="text-sm text-[#574D44] tabular-nums">/ 5.0</span>
-                </div>
-                <div>
-                  <div
-                    role="img"
-                    className="flex items-center gap-1 text-[#8F3F22]"
-                    aria-label="5 out of 5 stars"
-                  >
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#8F3F22]" />
-                    ))}
-                  </div>
-                  <p className="text-xs text-[#574D44] mt-1">
-                    {UI_COPY.reviews.basedOnText[lang]}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10 flex items-center justify-between">
-              <p className="text-xs uppercase tracking-[0.14em] text-[#574D44] font-semibold">
-                {lang === 'id'
-                  ? `Menampilkan Ulasan Pilihan (${activeReviewIndex + 1} dari ${VISITOR_REVIEWS.length})`
-                  : `Featured Visitor Testimonies (${activeReviewIndex + 1} of ${VISITOR_REVIEWS.length})`}
-              </p>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handlePrevReview}
-                  aria-label={lang === 'id' ? 'Ulasan sebelumnya' : 'Previous review'}
-                  className="w-10 h-10 flex items-center justify-center rounded-[4px] border border-[#DCD3C4] bg-[#F5F0E6] hover:bg-[#8F3F22] hover:text-[#F5F0E6] transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextReview}
-                  aria-label={lang === 'id' ? 'Ulasan berikutnya' : 'Next review'}
-                  className="w-10 h-10 flex items-center justify-center rounded-[4px] border border-[#DCD3C4] bg-[#F5F0E6] hover:bg-[#8F3F22] hover:text-[#F5F0E6] transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {VISITOR_REVIEWS.map((rev, idx) => {
-                const isHighlighted = idx === activeReviewIndex;
-                return (
-                  <article
-                    key={rev.id}
-                    onClick={() => setActiveReviewIndex(idx)}
-                    className={`p-6 sm:p-8 bg-[#F5F0E6] border rounded-[4px] flex flex-col justify-between transition-colors cursor-pointer ${
-                      isHighlighted
-                        ? 'border-[#8F3F22]'
-                        : 'border-[#DCD3C4] hover:border-[#2B2520]/40'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-1 text-[#8F3F22]">
-                          {[...Array(rev.rating)].map((_, i) => (
-                            <Star key={i} className="w-3.5 h-3.5 fill-[#8F3F22]" />
-                          ))}
-                        </div>
-                        <span className="text-xs text-[#574D44]">{rev.visitedDate[lang]}</span>
-                      </div>
-
-                      <blockquote className="mt-4 font-serif text-lg sm:text-xl text-[#2B2520] leading-[1.55]">
-                        “{rev.quote[lang]}”
-                      </blockquote>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-[#DCD3C4] flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                      <div>
-                        <p className="font-semibold text-sm text-[#2B2520]">{rev.author}</p>
-                        <p className="text-[#574D44] mt-0.5">{rev.origin}</p>
-                      </div>
-                      <span className="text-[#1C4B52] font-medium">
-                        {rev.purchasedItem[lang]}
-                      </span>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            <div className="mt-10 flex justify-center">
-              <a
-                href={STORE_INFO.googleReviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-7 py-3.5 border border-[#1C4B52] text-[#1C4B52] hover:bg-[#1C4B52] hover:text-[#F5F0E6] text-sm font-medium rounded-[4px] transition-colors whitespace-nowrap shrink-0 min-h-[48px]"
-              >
-                <span>{UI_COPY.reviews.viewAllMapsBtn[lang]}</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
-              </a>
-            </div>
-          </div>
-        </section>
+        <GoogleReviewsSection lang={lang} onStatsLoaded={handlePlaceStatsLoaded} />
       </main>
 
       {/* =====================================================================

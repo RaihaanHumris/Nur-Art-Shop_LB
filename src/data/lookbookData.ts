@@ -50,8 +50,8 @@ export const STORE_INFO = {
   whatsappNumber: '6282144191140',
   phoneDisplay: '+62 821-4419-1140',
   coordinates: '8°29\'38.4"S 119°52\'42.5"E',
-  rating: '5.0',
-  reviewCount: '180+',
+  lat: -8.4939895,
+  lng: 119.8784846,
 };
 
 export const HOTLINK_IMAGES = {
@@ -334,61 +334,6 @@ export const COLLECTION_ITEMS: CollectionItem[] = [
     flightPackingNote: {
       id: 'Dikemas vakum lembut atau tabung galeri lengkap dengan kisah tertulis asal desa pembuatnya di Manggarai.',
       en: 'Packed in a protective gallery sleeve accompanied by a printed provenance card naming its Manggarai village of origin.',
-    },
-  },
-];
-
-export const VISITOR_REVIEWS: VisitorReview[] = [
-  {
-    id: 'rev-1',
-    author: 'Claire W.',
-    initials: 'CW',
-    origin: 'Sydney, Australia',
-    visitedDate: { id: 'Oktober 2026 · Google Maps Review', en: 'October 2026 · Google Maps Review' },
-    purchasedItem: { id: 'Tenun Songke Manggarai & Patung Komodo Jati', en: 'Manggarai Songke Weaving & Teak Komodo Carving' },
-    rating: 5,
-    quote: {
-      id: 'Toko paling autentik di Labuan Bajo. Pemilik menyiapkan peti kayu ringan yang aman untuk penerbangan pulang kami ke Sydney!',
-      en: 'The most authentic store in Labuan Bajo. The owner packed our Komodo carving in an airline-safe crate for our flight home to Sydney!',
-    },
-  },
-  {
-    id: 'rev-2',
-    author: 'Andi Suryo',
-    initials: 'AS',
-    origin: 'Jakarta, Indonesia',
-    visitedDate: { id: 'November 2026 · Google Maps Review', en: 'November 2026 · Google Maps Review' },
-    purchasedItem: { id: 'Lipa Songke Manggarai & Mutiara Laut Flores', en: 'Manggarai Lipa Songke & Flores South Sea Pearls' },
-    rating: 5,
-    quote: {
-      id: 'Sangat rekomen buat yang cari kain tenun asli NTT bukan printing pabrik. Penjelasannya sangat detail mengenai filosofi motif Tenun Manggarai.',
-      en: 'Highly recommended for anyone seeking genuine handwoven NTT textiles rather than factory prints. Very detailed explanation of Manggarai motifs.',
-    },
-  },
-  {
-    id: 'rev-3',
-    author: 'Lena H.',
-    initials: 'LH',
-    origin: 'Munich, Germany',
-    visitedDate: { id: 'September 2026 · Google Maps Review', en: 'September 2026 · Google Maps Review' },
-    purchasedItem: { id: 'Mutiara Laut Selatan Emas & Anyaman', en: 'Golden South Sea Pearls & Basketry' },
-    rating: 5,
-    quote: {
-      id: 'Mutiara air laut emas alami dengan sertifikat keaslian. Suasana galeri yang tenang tanpa paksaan belanja sama sekali.',
-      en: 'Authentic golden sea pearls with genuine certificates. Calm gallery vibe with zero aggressive sales pressure.',
-    },
-  },
-  {
-    id: 'rev-4',
-    author: 'Kenji Takahashi',
-    initials: 'KT',
-    origin: 'Kyoto, Japan',
-    visitedDate: { id: 'Agustus 2026 · Google Maps Review', en: 'August 2026 · Google Maps Review' },
-    purchasedItem: { id: 'Tenun Manggarai Motif Wela Runu', en: 'Manggarai Wela Runu Highland Textile' },
-    rating: 5,
-    quote: {
-      id: 'Sebagai pecinta tekstil tradisional, saya sangat menghargai kurasi Tenun Manggarai di Nur Art Shop. Serat kapas pintal tangan dan detail sulaman motif Wela Kaweng terasa begitu autentik.',
-      en: 'As an admirer of traditional heritage textiles, I deeply respect the Manggarai textile curation at Nur Art Shop. You can immediately feel the hand-spun cotton texture.',
     },
   },
 ];
@@ -687,8 +632,8 @@ export const UI_COPY = {
       en: 'Trusted by Discerning Travelers & Cultural Collectors Worldwide',
     },
     basedOnText: {
-      id: 'Berdasarkan 180+ ulasan terverifikasi pengunjung toko fisik di Google Maps',
-      en: 'Based on 180+ verified in-store visitor reviews on Google Maps',
+      id: 'Ulasan asli pengunjung toko fisik langsung dari Google Maps',
+      en: 'Verified in-store visitor reviews directly from Google Maps',
     },
     viewAllMapsBtn: {
       id: 'Lihat Semua Ulasan di Google Maps',
